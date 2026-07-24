@@ -1,7 +1,8 @@
 from collections.abc import Callable
+from typing import Any
 
 
-def mage_counter()->Callable[[], int]:
+def mage_counter() -> Callable[[], int]:
     count = 0
 
     def counter() -> int:
@@ -12,10 +13,10 @@ def mage_counter()->Callable[[], int]:
     return counter
 
 
-def spell_accumulator(initial_power: int) -> Callable[[int],int]:
+def spell_accumulator(initial_power: int) -> Callable[[int], int]:
     total_power = initial_power
 
-    def accumulator(power) ->int:
+    def accumulator(power: int) -> int:
         nonlocal total_power
         total_power += power
         return total_power
@@ -24,19 +25,19 @@ def spell_accumulator(initial_power: int) -> Callable[[int],int]:
 
 
 def enchantment_factory(enchantment_type: str) -> Callable[[str], str]:
-    def enchant(item_name):
+    def enchant(item_name: str) -> str:
         return f"{enchantment_type} {item_name}"
 
     return enchant
 
 
-def memory_vault() -> dict[str, Callable]:
-    memory = {}
+def memory_vault() -> dict[str, Callable[..., Any]]:
+    memory: dict[str, Any] = {}
 
-    def store(key, value):
+    def store(key: str, value: Any) -> None:
         memory[key] = value
 
-    def recall(key):
+    def recall(key: str) -> Any:
         return memory.get(key, "Memory not found")
 
     return {

@@ -1,13 +1,14 @@
 from functools import reduce, partial, lru_cache, singledispatch
 import operator
 from collections.abc import Callable
+from typing import Any
 
 
 def spell_reducer(spells: list[int], operation: str) -> int:
     if not spells:
         return 0
 
-    operations = {
+    operations: dict[str, Callable[[int, int], int]] = {
         "add": operator.add,
         "multiply": operator.mul,
         "max": lambda x, y: max(x, y),
@@ -20,20 +21,23 @@ def spell_reducer(spells: list[int], operation: str) -> int:
     return reduce(operations[operation], spells)
 
 
-def partial_enchanter(base_enchantment: Callable) -> dict[str,Callable]:
-    fire_enchantment = partial(
+def partial_enchanter(
+    base_enchantment: Callable[[int, str, str], str]
+) -> dict[str, Callable[[str], str]]:
+
+    fire_enchantment: Callable[[str], str] = partial(
         base_enchantment,
         50,
         "fire"
     )
 
-    ice_enchantment = partial(
+    ice_enchantment: Callable[[str], str] = partial(
         base_enchantment,
         50,
         "ice"
     )
 
-    lightning_enchantment = partial(
+    lightning_enchantment: Callable[[str], str] = partial(
         base_enchantment,
         50,
         "lightning"
@@ -54,29 +58,36 @@ def memoized_fibonacci(n: int) -> int:
     return memoized_fibonacci(n - 1) + memoized_fibonacci(n - 2)
 
 
-def spell_dispatcher() -> Callable:
+def spell_dispatcher() -> Callable[[Any], str]:
+
     @singledispatch
-    def spell_system(spell):
+    def spell_system(spell: Any) -> str:
         return "Unknown spell type"
 
     @spell_system.register
-    def _(spell: int):
+    def _(spell: int) -> str:
         return f"Damage spell: {spell} damage"
 
     @spell_system.register
-    def _(spell: str):
+    def _(spell: str) -> str:
         return f"Enchantment: {spell}"
 
     @spell_system.register
-    def _(spell: list):
+    def _(spell: list[str]) -> str:
         return f"Multi-cast: {len(spell)} spells"
 
     return spell_system
 
 
-def base_enchantment(power: int, element: str, target: str) -> str:
-    return f"{element.capitalize()} enchantment \
-    hits {target} with {power} power"
+def base_enchantment(
+    power: int,
+    element: str,
+    target: str
+) -> str:
+    return (
+        f"{element.capitalize()} enchantment "
+        f"hits {target} with {power} power"
+    )
 
 
 def main() -> None:
@@ -117,7 +128,7 @@ def main() -> None:
     print(dispatcher(42))
     print(dispatcher("fireball"))
     print(dispatcher(["fireball", "heal", "shield"]))
-    print(dispatcher(3.14))
+    print(dispatcher(3))
 
 
 if __name__ == "__main__":

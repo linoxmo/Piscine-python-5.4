@@ -1,10 +1,15 @@
 import time
 from functools import wraps
+from collections.abc import Callable
+from typing import Any
 
 
-def spell_timer(func):
+def spell_timer(
+    func: Callable[..., str]
+) -> Callable[..., str]:
+
     @wraps(func)
-    def wrapper(*args, **kwargs):
+    def wrapper(*args: Any, **kwargs: Any) -> str:
         print(f"Casting {func.__name__}...")
 
         start = time.time()
@@ -20,11 +25,17 @@ def spell_timer(func):
     return wrapper
 
 
-def power_validator(min_power: int):
-    def decorator(func):
+def power_validator(
+    min_power: int
+) -> Callable[[Callable[..., str]], Callable[..., str]]:
+
+    def decorator(
+        func: Callable[..., str]
+    ) -> Callable[..., str]:
 
         @wraps(func)
-        def wrapper(*args, **kwargs):
+        def wrapper(*args: Any, **kwargs: Any) -> str:
+
             if "power" in kwargs:
                 power = kwargs["power"]
             else:
@@ -40,11 +51,16 @@ def power_validator(min_power: int):
     return decorator
 
 
-def retry_spell(max_attempts: int):
-    def decorator(func):
+def retry_spell(
+    max_attempts: int
+) -> Callable[[Callable[..., str]], Callable[..., str]]:
+
+    def decorator(
+        func: Callable[..., str]
+    ) -> Callable[..., str]:
 
         @wraps(func)
-        def wrapper(*args, **kwargs):
+        def wrapper(*args: Any, **kwargs: Any) -> str:
 
             for attempt in range(1, max_attempts + 1):
                 try:
@@ -57,7 +73,10 @@ def retry_spell(max_attempts: int):
                             f"(attempt {attempt}/{max_attempts})"
                         )
 
-            return f"Spell casting failed after {max_attempts} attempts"
+            return (
+                f"Spell casting failed after "
+                f"{max_attempts} attempts"
+            )
 
         return wrapper
 
@@ -74,22 +93,29 @@ class MageGuild:
         )
 
     @power_validator(10)
-    def cast_spell(self, spell_name: str, power: int) -> str:
-        return f"Successfully cast {spell_name} with {power} power"
+    def cast_spell(
+        self,
+        spell_name: str,
+        power: int
+    ) -> str:
+        return (
+            f"Successfully cast {spell_name} "
+            f"with {power} power"
+        )
 
 
 @spell_timer
-def fireball():
+def fireball() -> str:
     time.sleep(0.1)
     return "Fireball cast!"
 
 
 @retry_spell(3)
-def unstable_spell():
+def unstable_spell() -> str:
     raise Exception("Spell failed")
 
 
-def main():
+def main() -> None:
 
     print("Testing spell timer...")
     result = fireball()

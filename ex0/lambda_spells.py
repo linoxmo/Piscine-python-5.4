@@ -1,27 +1,60 @@
-def artifact_sorter(artifacts: list[dict]) -> list[dict]:
-    return sorted(artifacts, key=lambda s: (s["power"]), reverse=True)
+from typing import Any
 
 
-def power_filter(mages: list[dict], min_power: int) -> list[dict]:
-    return list(filter(lambda s: s["power"] >= min_power, mages))
+def artifact_sorter(artifacts: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return sorted(
+        artifacts,
+        key=lambda s: s["power"],
+        reverse=True
+    )
+
+
+def power_filter(
+    mages: list[dict[str, Any]],
+    min_power: int
+) -> list[dict[str, Any]]:
+    return list(
+        filter(
+            lambda s: s["power"] >= min_power,
+            mages
+        )
+    )
 
 
 def spell_transformer(spells: list[str]) -> list[str]:
-    return list(map(lambda spell: "* " + spell + " *", spells))
+    return list(
+        map(
+            lambda spell: "* " + spell + " *",
+            spells
+        )
+    )
 
 
-def mage_stats(mages: list[dict]) -> dict:
-    max_power = max(mages, key=lambda mage: mage["power"])["power"]
-    min_power = min(mages, key=lambda mage: mage["power"])["power"]
+def mage_stats(mages: list[dict[str, Any]]) -> dict[str, int | float]:
+    max_power = max(
+        mages,
+        key=lambda mage: mage["power"]
+    )["power"]
+
+    min_power = min(
+        mages,
+        key=lambda mage: mage["power"]
+    )["power"]
+
     avg = round(
-        sum(map(lambda mage: mage["power"], mages)) / len(mages),
+        sum(
+            map(
+                lambda mage: mage["power"],
+                mages
+            )
+        ) / len(mages),
         2
     )
 
     return {
         "max_power": max_power,
         "min_power": min_power,
-        "avg": avg
+        "avg_power": avg
     }
 
 
