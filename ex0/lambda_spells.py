@@ -1,9 +1,9 @@
 def artifact_sorter(artifacts: list[dict]) -> list[dict]:
-    return sorted(artifacts, key=lambda s: (s["power"]))
+    return sorted(artifacts, key=lambda s: (s["power"]), reverse=True)
 
 
 def power_filter(mages: list[dict], min_power: int) -> list[dict]:
-    return list(filter(lambda s: s["power"] > min_power, mages))
+    return list(filter(lambda s: s["power"] >= min_power, mages))
 
 
 def spell_transformer(spells: list[str]) -> list[str]:

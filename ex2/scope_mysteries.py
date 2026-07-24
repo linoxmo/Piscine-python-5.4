@@ -1,7 +1,10 @@
-def mage_counter():
+from collections.abc import Callable
+
+
+def mage_counter()->Callable[[], int]:
     count = 0
 
-    def counter():
+    def counter() -> int:
         nonlocal count
         count += 1
         return count
@@ -9,10 +12,10 @@ def mage_counter():
     return counter
 
 
-def spell_accumulator(initial_power):
+def spell_accumulator(initial_power: int) -> Callable[[int],int]:
     total_power = initial_power
 
-    def accumulator(power):
+    def accumulator(power) ->int:
         nonlocal total_power
         total_power += power
         return total_power
@@ -20,14 +23,14 @@ def spell_accumulator(initial_power):
     return accumulator
 
 
-def enchantment_factory(enchantment_type):
+def enchantment_factory(enchantment_type: str) -> Callable[[str], str]:
     def enchant(item_name):
         return f"{enchantment_type} {item_name}"
 
     return enchant
 
 
-def memory_vault():
+def memory_vault() -> dict[str, Callable]:
     memory = {}
 
     def store(key, value):
@@ -42,7 +45,7 @@ def memory_vault():
     }
 
 
-def main():
+def main() -> None:
     print("Testing mage counter...")
     counter_a = mage_counter()
     counter_b = mage_counter()

@@ -55,7 +55,6 @@ if __name__ == '__main__':
     print("Testing spell combiner...")
     combined = spell_combiner(fireball, heal)
     print(combined("Dragon", 10))
-
     print()
 
     print("Testing power amplifier...")

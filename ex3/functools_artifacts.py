@@ -1,5 +1,6 @@
 from functools import reduce, partial, lru_cache, singledispatch
 import operator
+from collections.abc import Callable
 
 
 def spell_reducer(spells: list[int], operation: str) -> int:
@@ -19,7 +20,7 @@ def spell_reducer(spells: list[int], operation: str) -> int:
     return reduce(operations[operation], spells)
 
 
-def partial_enchanter(base_enchantment):
+def partial_enchanter(base_enchantment: Callable) -> dict[str,Callable]:
     fire_enchantment = partial(
         base_enchantment,
         50,
@@ -53,7 +54,7 @@ def memoized_fibonacci(n: int) -> int:
     return memoized_fibonacci(n - 1) + memoized_fibonacci(n - 2)
 
 
-def spell_dispatcher():
+def spell_dispatcher() -> Callable:
     @singledispatch
     def spell_system(spell):
         return "Unknown spell type"
@@ -78,7 +79,7 @@ def base_enchantment(power: int, element: str, target: str) -> str:
     hits {target} with {power} power"
 
 
-def main():
+def main() -> None:
     print("Testing spell reducer...")
 
     spells = [10, 20, 30, 40]
