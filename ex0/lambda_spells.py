@@ -1,7 +1,7 @@
 from typing import Any
 
 
-def artifact_sorter(artifacts: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def artifact_sorter(art: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return sorted(
         artifacts,
         key=lambda s: s["power"],
@@ -35,12 +35,10 @@ def mage_stats(mages: list[dict[str, Any]]) -> dict[str, int | float]:
         mages,
         key=lambda mage: mage["power"]
     )["power"]
-
     min_power = min(
         mages,
         key=lambda mage: mage["power"]
     )["power"]
-
     avg = round(
         sum(
             map(
@@ -77,7 +75,7 @@ if __name__ == '__main__':
     ]
     spells = ["Fireball", "Ice Storm", "Heal"]
 
-    print(artifact_sorter(artifacts))
-    print(power_filter(mages, 60))
-    print(spell_transformer(spells))
-    print(mage_stats(mages))
+    print("Test artifact_sorter function : ",  artifact_sorter(artifacts))
+    print("Test power_filter function : ", power_filter(mages, 60))
+    print("Test spell_transformer : ", spell_transformer(spells))
+    print("Test mage_stats : ", mage_stats(mages))

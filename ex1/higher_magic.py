@@ -1,64 +1,50 @@
 from collections.abc import Callable
 
 
-Spell = Callable[[str, int], str]
-Condition = Callable[[str, int], bool]
-
-
 def spell_combiner(
-    spell1: Spell,
-    spell2: Spell
+    spell1: Callable[[str, int], str],
+    spell2: Callable[[str, int], str]
 ) -> Callable[[str, int], tuple[str, str]]:
-
-    def combined(target: str, power: int) -> tuple[str, str]:
+    def combined(targ: str, pwr: int) -> tuple[str, str]:
         return (
-            spell1(target, power),
-            spell2(target, power)
-        )
-
+            spell1(targ, pwr),
+            spell2(targ, pwr))
     return combined
 
 
 def power_amplifier(
-    base_spell: Spell,
+    spell: Callable[[str, int], str],
     multiplier: int
-) -> Spell:
-
-    def amplified(target: str, power: int) -> str:
-        return base_spell(target, power * multiplier)
-
+) -> Callable[[str, int], str]:
+    def amplified(targ: str, pwr: int) -> str:
+        return spell(targ, pwr * multiplier)
     return amplified
 
 
 def conditional_caster(
-    condition: Condition,
-    spell: Spell
-) -> Spell:
-
-    def caster(target: str, power: int) -> str:
-        if condition(target, power):
-            return spell(target, power)
-
+    cond: Callable[[str, int], bool],
+    spell: Callable[[str, int], str]
+) -> Callable[[str, int], str]:
+    def caster(targ: str, pwr: int) -> str:
+        if cond(targ, pwr):
+            return spell(targ, pwr)
         return "Spell fizzled"
-
     return caster
 
 
 def spell_sequence(
-    spells: list[Spell]
+    spells: list[Callable[[str, int], str]]
 ) -> Callable[[str, int], list[str]]:
-
-    def sequence(target: str, power: int) -> list[str]:
+    def sequence(targ: str, pwr: int) -> list[str]:
         return [
-            spell(target, power)
+            spell(targ, pwr)
             for spell in spells
         ]
-
     return sequence
 
 
-def fireball(target: str, power: int) -> str:
-    return f"Fireball hits {target} for {power} damage"
+def fireball(targ: str, pwr: int) -> str:
+    return f"Fireball hits {targ} for {pwr} number of damage"
 
 
 def heal(target: str, power: int) -> str:
@@ -76,30 +62,17 @@ def enough_power(target: str, power: int) -> bool:
 def main() -> None:
     print("Testing spell combiner...")
     combined = spell_combiner(fireball, heal)
-    print(combined("Dragon", 10))
-    print()
-
+    print(combined("Dragon", 10), "\n")
     print("Testing power amplifier...")
     mega_fireball = power_amplifier(fireball, 3)
-
     print("Original :", fireball("Dragon", 10))
-    print("Amplified:", mega_fireball("Dragon", 10))
-
-    print()
-
+    print("Amplified:", mega_fireball("Dragon", 10), "\n")
     print("Testing conditional caster...")
     safe_fireball = conditional_caster(enough_power, fireball)
-
     print(safe_fireball("Dragon", 10))
-    print(safe_fireball("Dragon", 25))
-
-    print()
-
+    print(safe_fireball("Dragon", 25), "\n")
     print("Testing spell sequence...")
-    combo = spell_sequence(
-        [fireball, heal, lightning]
-    )
-
+    combo = spell_sequence([fireball, heal, lightning])
     for result in combo("Dragon", 15):
         print(result)
 

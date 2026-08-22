@@ -4,12 +4,10 @@ from typing import Any
 
 def mage_counter() -> Callable[[], int]:
     count = 0
-
     def counter() -> int:
         nonlocal count
         count += 1
         return count
-
     return counter
 
 
