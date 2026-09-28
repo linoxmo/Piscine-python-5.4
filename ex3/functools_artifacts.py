@@ -73,7 +73,7 @@ def spell_dispatcher() -> Callable[[Any], str]:
         return f"Enchantment: {spell}"
 
     @spell_system.register
-    def _(spell: list[str]) -> str:
+    def _(spell: list) -> str:
         return f"Multi-cast: {len(spell)} spells"
 
     return spell_system
@@ -92,39 +92,26 @@ def base_enchantment(
 
 def main() -> None:
     print("Testing spell reducer...")
-
     spells = [10, 20, 30, 40]
-
     print("Sum:", spell_reducer(spells, "add"))
     print("Product:", spell_reducer(spells, "multiply"))
     print("Max:", spell_reducer(spells, "max"))
     print("Min:", spell_reducer(spells, "min"))
-
     print()
-
     print("Testing partial enchanter...")
-
     enchantments = partial_enchanter(base_enchantment)
-
     print(enchantments["fire"]("Sword"))
     print(enchantments["ice"]("Shield"))
     print(enchantments["lightning"]("Staff"))
-
     print()
-
     print("Testing memoized fibonacci...")
-
     print("Fib(0):", memoized_fibonacci(0))
     print("Fib(1):", memoized_fibonacci(1))
     print("Fib(10):", memoized_fibonacci(10))
     print("Fib(15):", memoized_fibonacci(15))
-
     print()
-
     print("Testing spell dispatcher...")
-
     dispatcher = spell_dispatcher()
-
     print(dispatcher(42))
     print(dispatcher("fireball"))
     print(dispatcher(["fireball", "heal", "shield"]))
